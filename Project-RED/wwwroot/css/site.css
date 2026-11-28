@@ -138,3 +138,60 @@ tr:hover {
     background-color: #fff3cd;
     padding: 12px;
 }
+.form-card {
+    max-width: 540px;
+    margin: 24px auto;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #d8dee4;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+    .form-card .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-card .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+    }
+
+.input-validation-error {
+    border-color: #dc3545 !important;
+    background-color: #fff5f5;
+}
+
+.field-validation-error-custom,
+.validation-summary-custom {
+    color: #b02a37;
+    font-size: 0.9rem;
+    margin-top: 4px;
+    display: block;
+}
+
+.btn-submit {
+    background-color: #198754;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+    .btn-submit:hover {
+        background-color: #146c43;
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+.alert-success-custom {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #a3cfbb;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}

@@ -1,7 +1,7 @@
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using project_red.Models;
+using Project_RED.Models;
 using Project_RED.Models;
 
 public class StudentsController : Controller

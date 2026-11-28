@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using project_red.Models;
+using Project_RED.Models;
 
 namespace Project_RED.Models
 {
@@ -13,5 +13,6 @@ namespace Project_RED.Models
         public DbSet<Teacher> Teachers { get; set; } = null!;
         public DbSet<Course> Courses { get; set; } = null!;
         public DbSet<Enrollment> Enrollments { get; set; } = null!;
+        public DbSet<Assignment> Assignments { get; set; }
     }
 }

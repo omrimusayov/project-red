@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Project_RED.Models.Assignment>
+
+@{
+    ViewData["Title"] = "Assignments";
+}
+
+<div dir="rtl">
+    <h2>רשימת מטלות</h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert-success-custom">
+            @TempData["Message"]
+        </div>
+    }
+
+    <p>
+        <a asp-action="Create" class="btn-submit">יצירת רשומה חדשה</a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Title)</th>
+                <th>@Html.DisplayNameFor(model => model.Score)</th>
+                <th>@Html.DisplayNameFor(model => model.DueDate)</th>
+                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <th>Student</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Score</td>
+                    <td>@item.DueDate.ToString("dd/MM/yyyy")</td>
+                    <td>@item.Status</td>
+                    <td>@item.Student?.Id</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

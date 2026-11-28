@@ -1,4 +1,4 @@
-﻿namespace project_red.Models
+namespace Project_RED.Models
 {
     public class Student
     {
