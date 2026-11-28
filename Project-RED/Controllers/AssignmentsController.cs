@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Project_RED.Models;
+
 namespace Project_RED.Controllers
 {
     public class AssignmentsController : Controller
@@ -13,7 +14,22 @@ namespace Project_RED.Controllers
             _context = context;
         }
 
-        // ??? 4: GET Create
+        private void PopulateStudentsDropDown(object? selectedStudent = null)
+        {
+            var students = _context.Students
+                .OrderBy(s => s.LastName)
+                .ThenBy(s => s.FirstName)
+                .Select(s => new
+                {
+                    s.Id,
+                    FullName = s.FirstName + " " + s.LastName
+                })
+                .ToList();
+
+            ViewData["StudentId"] = new SelectList(students, "Id", "FullName", selectedStudent);
+        }
+
+        // GET: Assignments/Create
         [HttpGet]
         public IActionResult Create()
         {
@@ -22,43 +38,31 @@ namespace Project_RED.Controllers
                 DueDate = DateTime.Today
             };
 
-            // ???? ?? "FullName" ???? ?????? ?? Student ????
-            ViewData["StudentId"] = new SelectList(_context.Students, "Id", "FullName");
+            PopulateStudentsDropDown();
             return View(model);
         }
 
-        // ??? 5: POST Create
+        // POST: Assignments/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Assignment assignment)
         {
             if (ModelState.IsValid)
             {
-                // 1. ????? ?????? ????? ?-DbContext
                 _context.Add(assignment);
-
-                // 2. ????? ???????? ???? ???????
                 await _context.SaveChangesAsync();
-
-                // 3. ????? ????? ????? ?-TempData
-                TempData["Message"] = "?????? ????? ??????!";
-
-                // 4. ???? ??? Index
+                TempData["Message"] = "Assignment added successfully!";
                 return RedirectToAction(nameof(Index));
             }
 
-            // 5. ?? ???? ?? ????: ???? ?????? ?????? ???? (??? ?-GET)
-            ViewData["StudentId"] = new SelectList(_context.Students, "Id", "FullName", assignment.StudentId);
-
-            // 6. ???? ???? ?? ????? ?? ??????? ??????? ????
+            PopulateStudentsDropDown(assignment.StudentId);
             return View(assignment);
         }
 
-        // ??? 6: Index
+        // GET: Assignments
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            // ????? ?? ??????? ???? ????? ??????? (Student), ????? ?????? ?????
             var assignments = await _context.Assignments
                 .Include(a => a.Student)
                 .OrderByDescending(a => a.Id)
